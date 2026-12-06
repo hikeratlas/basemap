@@ -73,6 +73,12 @@ Then navigate to http://localhost:8081/ - you can inspect individual pmtiles fil
 The server will stitch together any styles in `/styles/`. If you edit any
 of them, the page will reload.
 
+## Previewing a change in a PR
+
+A bot comments on each PR with a preview link. It shows Nova Scotia unless
+the PR description has a line like `Preview: way/123456` (any OSM element or
+URL, optionally `radius=25km`) or `Preview: ontario` (an area in `areas.json`).
+
 ## Licensing and Attributions
 
 Unless otherwise noted, this repository is licensed under Apache 2.0. The artifacts it produces depend on things that may be licensed under other licenses. Your usage of the code in this repository is also subject to those licenses.

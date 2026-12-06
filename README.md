@@ -75,46 +75,9 @@ of them, the page will reload.
 
 ## Previewing a change in a PR
 
-Every PR from a branch of this repository is built by
-`.github/workflows/build-area.yml`, and when the build is done, a bot comment
-links to it on the website (`https://www.hikeratlas.com/map?build=pr-<number>/<area>`).
-The PR's outputs are deleted from R2 when it's closed or merged. PRs from forks
-aren't built: they don't get the R2 secrets.
-
-By default a PR builds Nova Scotia. To preview somewhere else, put a line that
-starts with `Preview:` in the PR's description:
-
-```
-Preview: https://www.openstreetmap.org/node/3046004352
-Preview: way/123456
-Preview: relation/7654321 radius=25km
-Preview: ontario
-```
-
-- An OSM node, way or relation (or its openstreetmap.org URL) builds only a
-  box around it: its bounding box, widened to at least 10 km in each direction
-  (`radius=` changes that), from the smallest area in `areas.json` that
-  contains the box. The preview link opens on the element.
-- An area's name (a key in `areas.json`) builds that whole area.
-- Only the first `Preview:` line counts, and lines inside ``` code blocks are
-  ignored, so examples like the ones above don't. Keep something after the
-  colon: an empty `Preview:` line takes the next line as its target.
-- Editing the description rebuilds, so you can change the line after opening
-  the PR.
-
-A PR skips the work its changes can't affect, and reuses another build's
-outputs instead: Nova Scotia's without a `Preview:` line, production
-North America's with one. The bot comment says which.
-
-- **style-only**: only `styles/` or `.md` files changed. No tiles are built:
-  the preview is this branch's style on the reused tiles, so it's ready in a
-  few minutes.
-- **no-exports**: nothing the exports depend on changed (the `EXPORT_INPUTS`
-  list in `build-area.yml`). The layers are built from the reused exports.
-- **full**: anything else.
-
-The same build can be run by hand ("Build area" in the Actions tab), with a
-`preview` input that takes what a `Preview:` line does.
+A bot comments on each PR with a preview link. It shows Nova Scotia unless
+the PR description has a line like `Preview: way/123456` (any OSM element or
+URL, optionally `radius=25km`) or `Preview: ontario` (an area in `areas.json`).
 
 ## Licensing and Attributions
 

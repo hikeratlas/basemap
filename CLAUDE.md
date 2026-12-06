@@ -12,6 +12,9 @@ Traps hit before, across the Hiker Atlas repos (basemap, routes, website, nl-dem
 - `no-exports` builds re-run `bin/search-add-hikes.py` on the previous search
   DB: keep its changes idempotent and reversible.
 - Keep the style generic; site-only behaviour belongs in the website.
+- Give a basemap PR a `Preview:` line in its description for the place it
+  changes (README, "Previewing a change in a PR"); without one it builds
+  Nova Scotia.
 
 ## Cloud sandbox testing
 

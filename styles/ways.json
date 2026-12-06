@@ -221,22 +221,116 @@
       "source-layer": "road",
       "source": "tiles"
     },
+    // Roads outside parks (#376). One faint, blurred 1 px line for all of them
+    // vanished on woods and among contours: the forest road up to Bluejoint
+    // Mountain's trailhead lot looked like no road at all. From z12 they're a
+    // white line with a grey casing, like the roads in parks but without the
+    // yellow; below that, the faint, blurred line they all had before, so a
+    // city's streets don't drown out its park trails. Tracks are dashed brown from z10, so they don't
+    // read as paved roads, nor as contours.
     {
-      "id": "urban-roads",
+      "id": "roads-minor-casing",
       "type": "line",
+      "source": "tiles",
+      "source-layer": "road",
+      "minzoom": 11.5,
       "filter": [
         "all",
-        ["==", "in_park", false]
+        ["==", "in_park", false],
+        ["!in", "kind", "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "track"]
       ],
-      "paint": {
-        "line-blur": 1,
-        "line-color": {"stops": [[7, "zinc-300"], [8, "zinc-400"]]},
-        "line-width": {"stops": [[7, 1]]},
-        "line-opacity": 1
-      },
       "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "zinc-400",
+        "line-opacity": {"stops": [[11.5, 0], [12, 1]]},
+        "line-width": {"base": 1.2, "stops": [[12, 2.5], [14, 4], [20, 15]]}
+      }
+    },
+    {
+      "id": "roads-major-casing",
+      "type": "line",
+      "source": "tiles",
       "source-layer": "road",
-      "source": "tiles"
+      "minzoom": 11.5,
+      "filter": [
+        "all",
+        ["==", "in_park", false],
+        ["in", "kind", "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link"]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "zinc-500",
+        "line-opacity": {"stops": [[11.5, 0], [12, 1]]},
+        "line-width": {"base": 1.2, "stops": [[12, 3.5], [14, 6], [20, 20]]}
+      }
+    },
+    {
+      "id": "roads-minor",
+      "type": "line",
+      "source": "tiles",
+      "source-layer": "road",
+      "filter": [
+        "all",
+        ["==", "in_park", false],
+        ["!in", "kind", "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link", "track"]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-blur": {"stops": [[11.5, 1], [12, 0]]},
+        "line-color": {"stops": [[11.5, "zinc-400"], [12, "#ffffff"]]},
+        "line-width": {"base": 1.2, "stops": [[11.5, 1], [12, 1.2], [14, 2.5], [20, 12]]}
+      }
+    },
+    {
+      "id": "roads-major",
+      "type": "line",
+      "source": "tiles",
+      "source-layer": "road",
+      "filter": [
+        "all",
+        ["==", "in_park", false],
+        ["in", "kind", "motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link", "tertiary", "tertiary_link"]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-blur": {"stops": [[11.5, 1], [12, 0]]},
+        "line-color": {"stops": [[7, "zinc-300"], [8, "zinc-400"], [11.5, "zinc-400"], [12, "#ffffff"]]},
+        "line-width": {"base": 1.2, "stops": [[11.5, 1], [12, 1.8], [14, 4], [20, 16]]}
+      }
+    },
+    {
+      "id": "roads-track-underlay",
+      "type": "line",
+      "source": "tiles",
+      "source-layer": "road",
+      "filter": [
+        "all",
+        ["==", "in_park", false],
+        ["==", "kind", "track"]
+      ],
+      "layout": {"line-cap": "round", "line-join": "round"},
+      "paint": {
+        "line-color": "#ffffff",
+        "line-opacity": 0.6,
+        "line-width": {"base": 1.2, "stops": [[10, 2], [14, 4], [20, 9]]}
+      }
+    },
+    {
+      "id": "roads-track",
+      "type": "line",
+      "source": "tiles",
+      "source-layer": "road",
+      "filter": [
+        "all",
+        ["==", "in_park", false],
+        ["==", "kind", "track"]
+      ],
+      "layout": {"line-join": "round"},
+      "paint": {
+        "line-color": "amber-800",
+        "line-dasharray": [3, 1.5],
+        "line-width": {"base": 1.2, "stops": [[10, 1], [14, 2], [20, 4.5]]}
+      }
     },
     {
       "id": "park-paths-bridge",
